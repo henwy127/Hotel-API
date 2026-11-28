@@ -20,7 +20,7 @@ public class QuartoController {
     private final QuartoService service;
     private final PrecoService precoService;
 
-    public QuartoController(QuartoService service, PrecoService precoService, PrecoService precoService1) {
+    public QuartoController(QuartoService service, PrecoService precoService) {
         this.service = service;
         this.precoService = precoService;
     }
