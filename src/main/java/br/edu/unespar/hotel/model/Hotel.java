@@ -16,15 +16,15 @@ public class Hotel {
         return quartos;
     }
 
-    public void adicionarQuarto(int numero,
+    public void adicionarQuarto(Long id,
+                                int numero,
                                 double valorDiaria,
-                                Tipo tipo,
-                                Disponibilidade disponibilidade) {
+                                Tipo tipo) {
 
-        Quarto quarto = new Quarto(numero,
-                valorDiaria,
-                tipo,
-                disponibilidade);
+        Quarto quarto = new Quarto(id,
+                                   numero,
+                                   valorDiaria,
+                                   tipo);
         this.quartos.add(quarto);
     }
 
