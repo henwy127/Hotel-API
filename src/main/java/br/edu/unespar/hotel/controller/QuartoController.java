@@ -26,7 +26,11 @@ public class QuartoController {
     }
 
     @GetMapping
-    public List<Quarto> listar() {
+    public List<Quarto> listar(@RequestParam(required = false) Tipo tipo) {
+        if (tipo != null) {
+            return service.buscarPorTipo(tipo);
+        }
+
         return service.listar();
     }
 
