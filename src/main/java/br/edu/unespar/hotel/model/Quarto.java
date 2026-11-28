@@ -57,4 +57,14 @@ public class Quarto {
     public void setTipo(Tipo tipo) {
         this.tipo = tipo;
     }
+
+    private Disponibilidade disponibilidade = Disponibilidade.DISPONIVEL;
+
+    public Disponibilidade getDisponibilidade() {
+        return disponibilidade;
+    }
+
+    public void setDisponibilidade(Disponibilidade disponibilidade) {
+        this.disponibilidade = disponibilidade;
+    }
 }

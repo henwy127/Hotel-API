@@ -2,6 +2,7 @@ package br.edu.unespar.hotel.service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 import org.springframework.stereotype.Service;
 
@@ -16,23 +17,33 @@ public class QuartoService {
 
     public QuartoService() {
 
-        quartos.add(
-                new Quarto(
-                        proximoId++,
-                        101,
-                        180,
-                        Tipo.SIMPLES
-                )
-        );
+        quartos.add(new Quarto(
+                proximoId++,
+                103,
+                180.0,
+                Tipo.SIMPLES
+        ));
 
-        quartos.add(
-                new Quarto(
-                        proximoId++,
-                        102,
-                        250,
-                        Tipo.DUPLO
-                )
-        );
+        quartos.add(new Quarto(
+                proximoId++,
+                104,
+                250.0,
+                Tipo.DUPLO
+        ));
+
+        quartos.add(new Quarto(
+                proximoId++,
+                201,
+                450.0,
+                Tipo.COBERTURA
+        ));
+
+        quartos.add(new Quarto(
+                proximoId++,
+                202,
+                500.0,
+                Tipo.COBERTURA
+        ));
     }
 
     public Quarto buscarPorId(
@@ -124,5 +135,39 @@ public class QuartoService {
                 == tipo
         )
         .toList();
-}
+   }
+
+    public List<Quarto> listarDisponiveis() {
+        return quartos.stream()
+                .filter(q -> q.getDisponibilidade() == Disponibilidade.DISPONIVEL)
+                .toList();
+    }
+
+    public List<Quarto> buscarComFiltros(
+            Tipo tipo,
+            Double valorMaximo,
+            Disponibilidade disponibilidade) {
+
+        Predicate<Quarto> filtro = quarto -> true;
+
+        if (tipo != null) {
+            filtro = filtro.and(quarto -> quarto.getTipo() == tipo);
+        }
+
+        if (valorMaximo != null) {
+            filtro = filtro.and(
+                    quarto -> quarto.getValorDiaria() <= valorMaximo
+            );
+        }
+
+        if (disponibilidade != null) {
+            filtro = filtro.and(
+                    quarto -> quarto.getDisponibilidade() == disponibilidade
+            );
+        }
+
+        return quartos.stream()
+                .filter(filtro)
+                .toList();
+    }
 }
