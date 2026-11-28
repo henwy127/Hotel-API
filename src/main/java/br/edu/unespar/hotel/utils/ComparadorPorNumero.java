@@ -1,0 +1,23 @@
+package br.edu.unespar.hotel.utils;
+
+import br.edu.unespar.hotel.model.Quarto;
+
+import java.util.Comparator;
+
+public class ComparadorPorNumero
+        implements Comparator<Quarto> {
+
+    @Override
+    public int compare(Quarto o1, Quarto o2) {
+        if(o1.getNumero() > o2.getNumero()) {
+            return -1;
+        } else if (o2.getNumero() > o1.getNumero()) {
+            return 1;
+        }
+
+        return 0;
+    }
+
+
+}
+
